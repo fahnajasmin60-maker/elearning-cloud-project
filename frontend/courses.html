@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Courses</title>
+</head>
+<body>
+
+<h2>Available Courses</h2>
+
+<ul id="courseList"></ul>
+
+<script>
+  fetch('http://localhost:3000/courses')
+    .then(response => response.json())
+    .then(data => {
+      const courseList = document.getElementById('courseList');
+
+      data.forEach(course => {
+        const li = document.createElement('li');
+        li.textContent = course;
+        courseList.appendChild(li);
+      });
+    });
+</script>
+
+</body>
+</html>
